@@ -1,0 +1,16 @@
+<RCC>
+    <qresource prefix="/Graphics">
+        <file>graphics/hole.png</file>
+        <file>graphics/L1Complete.png</file>
+        <file>graphics/mysteryblock.png</file>
+        <file>graphics/omara.png</file>
+        <file>graphics/startButton.png</file>
+        <file>graphics/tayar.png</file>
+        <file>graphics/bg.png</file>
+        <file>graphics/block.png</file>
+        <file>graphics/geneh.png</file>
+        <file>graphics/toktok.png</file>
+        <file>graphics/floor.png</file>
+        <file>graphics/gameover.png</file>
+    </qresource>
+</RCC>
