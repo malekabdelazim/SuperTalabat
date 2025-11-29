@@ -1,4 +1,4 @@
-QT       += core gui
+QT       += core gui multimedia
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -17,10 +17,7 @@ SOURCES += \
     talabatdriver.cpp
 
 HEADERS += \
-    Floor.h \
-    MysteryBlock.h \
     Omara.h \
-    block.h \
     collectible.h \
     enemy.h \
     game.h \

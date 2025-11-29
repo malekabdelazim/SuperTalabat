@@ -13,4 +13,12 @@
         <file>graphics/floor.png</file>
         <file>graphics/gameover.png</file>
     </qresource>
+    <qresource prefix="/Audio">
+        <file>Audio/coinWin.wav</file>
+        <file>Audio/bgSound.mp3</file>
+        <file>Audio/gameoverSound.wav</file>
+        <file>Audio/collision.wav</file>
+        <file>Audio/jump.wav</file>
+        <file>Audio/levelComplete.wav</file>
+    </qresource>
 </RCC>

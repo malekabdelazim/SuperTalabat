@@ -5,7 +5,10 @@
 #include <QGraphicsScene>
 #include <QGraphicsTextItem>
 #include <QMouseEvent>
+#include <QMediaPlayer>
+#include <QAudioOutput>
 #include "gamescene.h"
+#include <QSoundEffect>
 
 class Game : public QGraphicsView {
     Q_OBJECT
@@ -20,7 +23,6 @@ public:
     void increaseScore(int amount);
     void decreaseHealth();
 
-    // --- FIX: Function to move HUD ---
     void updateHUDPosition(qreal x, qreal y);
 
 protected:
@@ -38,6 +40,12 @@ private:
     int score;
     int lives;
     bool isGameActive;
+
+    //sounds
+    QMediaPlayer *musicPlayer;
+    QAudioOutput *audioOutput;
+    QSoundEffect gameOverSound;
+    QSoundEffect levelCompleteSound;
 };
 
 #endif // GAME_H

@@ -1,12 +1,10 @@
 #include "gamescene.h"
 #include "talabatdriver.h"
 #include "block.h"
-#include "MysteryBlock.h" // New
-#include "Omara.h"        // New
-#include "Floor.h"
+#include "Omara.h"
 #include "enemy.h"
 #include "collectible.h"
-#include "game.h" // Needed to access HUD updater
+#include "game.h"
 #include "gameobject.h"
 #include <QGraphicsView>
 #include <QBrush>
@@ -37,42 +35,27 @@ void GameScene::stop() {
 void GameScene::buildLevel1() {
     QList<QGraphicsItem*> list = items();
     for(auto item : list){
-        // If the item is a GameObject (like Floor, Enemy, Block), delete it
+        // if item is a game object -> dlete it
         if(dynamic_cast<GameObject*>(item) || dynamic_cast<TalabatDriver*>(item)){
             removeItem(item);
             delete item;
         }
-        // Also remove Collectibles if they aren't GameObjects (adjust if needed)
+        // remove collectibles if ther're no game objects
         else if(dynamic_cast<Collectible*>(item)){
             removeItem(item);
             delete item;
         }
     }
 
-    // 1. Create Player
+    //create player
     tayar = new TalabatDriver();
     tayar->setPos(100, 0);
     addItem(tayar);
     tayar->setFlag(QGraphicsItem::ItemIsFocusable);
-    tayar->setFocus(); // Ensure focus for keys
+    tayar->setFocus();
 
-     for (int i = 0; i < 80; i++) {
-         Floor *floor = new Floor();
-         floor->setPos(i * 50, 650);
-         addItem(floor);
-     }
 
-   // //3. Platforms & Mystery
-   //  for (int i = 0; i < 5; i++) {
-   //      Block *b = new Block();
-   //      b->setPos(700 + (i*50), 700);
-   //      addItem(b);
-   //  }
-   //  MysteryBlock* mb = new MysteryBlock();
-   //  mb->setPos(900, 700);
-   //  addItem(mb);
-
-    // 4. --- FIX: Add 3 Toktoks ---
+    // add toktoks
     Enemy *toktok1 = new Enemy(800, 712, 300);
     addItem(toktok1);
 
@@ -82,7 +65,7 @@ void GameScene::buildLevel1() {
     Enemy *toktok3 = new Enemy(2400,712, 400);
     addItem(toktok3);
 
-    //5. Collectibles
+    //add collectibles
     Collectible *geneh1 = new Collectible();
     addItem(geneh1);
     geneh1->setPos(700, 400);
@@ -91,7 +74,7 @@ void GameScene::buildLevel1() {
     geneh2->setPos(2000, 300);
 
 
-    //6. Make sure Omara.h sets a proper image!
+    //add omara
     Omara* building = new Omara();
     building->setPos(4000 - building->pixmap().width(), 700 - building->pixmap().height()-40); // Placed at the end on the floor
     addItem(building);
@@ -106,17 +89,12 @@ void GameScene::update() {
         if (obj && obj != tayar) obj->update();
     }
 
-    // --- FIX: HUD Tracking & Camera ---
+    // HUD
     QList<QGraphicsView *> viewsList = views();
     if (!viewsList.isEmpty()) {
         QGraphicsView* view = viewsList.first();
         view->centerOn(tayar);
-
-        // Calculate where the HUD should be (top-left of current view)
-        // We map (0,0) of the viewport to the scene coordinates
         QPointF center = view->mapToScene(0,0);
-
-        // Update Game HUD position via the Game class
         game->updateHUDPosition(center.x(), center.y());
     }
 }
@@ -130,7 +108,7 @@ void GameScene::keyReleaseEvent(QKeyEvent *event) {
 }
 void GameScene::setGameObjectsVisible(bool visible)
 {
-    // Iterate over all items in the scene and show/hide game objects
+    // helper func to show and hide game objects
     for (QGraphicsItem *item : items()) {
         GameObject *obj = dynamic_cast<GameObject*>(item);
         if (obj) {

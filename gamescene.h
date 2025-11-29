@@ -5,14 +5,14 @@
 #include <QTimer>
 #include <QKeyEvent>
 
-class TalabatDriver; // Forward declaration
+class TalabatDriver;
 
 class GameScene : public QGraphicsScene {
     Q_OBJECT
 public:
     GameScene(QObject *parent = nullptr);
-    void start(); // Starts the timer
-    void stop();  // Stops the timer
+    void start(); // starts timer
+    void stop();  // stops timer
     void buildLevel1();
     void setGameObjectsVisible(bool visible);
 
@@ -21,7 +21,7 @@ protected:
     void keyReleaseEvent(QKeyEvent *event) override;
 
 public slots:
-    void update(); // The Game Loop
+    void update();
 
 private:
     QTimer *timer;

@@ -6,8 +6,6 @@ GameObject::GameObject(QGraphicsItem* parent) : QGraphicsPixmapItem(parent) {}
 void GameObject::initGraphics(QString path) {
     QPixmap image(path);
 
-    // --- THE FIX: Resize image if it's too big ---
-    // If the image is wider than 100px, shrink it!
     if (image.width() > 100) {
         image = image.scaledToWidth(200, Qt::SmoothTransformation);
     }

@@ -1,20 +1,17 @@
 #include "TalabatDriver.h"
 #include "Block.h"
-#include "MysteryBlock.h"
 #include "Enemy.h"
-#include "Floor.h"
 #include "Collectible.h"
 #include "Omara.h"
 #include "Game.h"
 #include <QGraphicsScene>
 #include <typeinfo>
 #include <QKeyEvent>
+#include <QSoundEffect>
 
 extern Game * game;
 
 TalabatDriver::TalabatDriver() {
-    // Ensure this path matches your qrc file exactly
-    // If your image is in the root, use "/tayar.png"
     initGraphics(":/Graphics/graphics/tayar.png");
     velocityX = 0;
     velocityY = 0;
@@ -26,6 +23,15 @@ TalabatDriver::TalabatDriver() {
     setFlag(QGraphicsItem::ItemIsFocusable);
     setFocus();
 
+    //sounds
+    coinWinSound.setSource(QUrl(QStringLiteral("qrc:/Audio/Audio/coinWin.wav")));
+    coinWinSound.setVolume(0.8f);
+    jumpSound.setSource(QUrl(QStringLiteral("qrc:/Audio/Audio/jump.wav")));
+    jumpSound.setVolume(0.8f);
+    collisionSound.setSource(QUrl(QStringLiteral("qrc:/Audio/Audio/collision.wav")));
+    collisionSound.setVolume(0.8f);
+
+
 }
 
 void TalabatDriver::keyPressEvent(QKeyEvent *event) {
@@ -33,6 +39,7 @@ void TalabatDriver::keyPressEvent(QKeyEvent *event) {
     else if (event->key() == Qt::Key_Right){ velocityX = 5; setTransform(QTransform());}
     else if ((event->key() == Qt::Key_Space ||event->key() == Qt::Key_Up) && onGround) {
         velocityY = -20;
+        jumpSound.play();
         onGround = false;
         isJumping = true;
     }
@@ -44,10 +51,10 @@ void TalabatDriver::keyReleaseEvent(QKeyEvent *event) {
     }
 }
 void TalabatDriver::update() {
-    // 1) Horizontal movement from key presses
+    // horizontal movement
     setX(x() + velocityX);
 
-    // 2) Gravity
+    // gravity
     const qreal gravity = 0.8;
     velocityY += gravity;
     setY(y() + velocityY);
@@ -62,8 +69,9 @@ void TalabatDriver::update() {
         }
         Enemy* enemy = dynamic_cast<Enemy*>(item);
         if (enemy) {
-            // Decrease health using the Game class
+            // decrease health using the game class
             game->decreaseHealth();
+            collisionSound.play();
 
             if (game->getLives() > 0) {
                 setPos(100, 600);
@@ -72,38 +80,25 @@ void TalabatDriver::update() {
         }
         Collectible* geneh = dynamic_cast<Collectible*>(item);
         if (geneh) {
-            // Increase Score
+            // increase score
             game->increaseScore(20);
 
-            // Remove from screen
+            coinWinSound.play();
+
+            // remove from screen
             if(scene()) {
                 scene()->removeItem(geneh);
             }
 
-            // Delete safely (deleteLater prevents crashes if other loops are checking this item)
+            // delete safely
             geneh->deleteLater();
 
-            return; // Stop checking this item
+            return;
         }
     }
 
 
-    // 3) Collision with blocks: stand on top of them
-    onGround = false;
-    for (QGraphicsItem* item : cols) {
-        Floor* f = dynamic_cast<Floor*>(item);
-        if (f && velocityY > 0) {          // only when falling down
-            qreal floorTop = f->y();
-            qreal newY    = floorTop - pixmap().height();
-            setY(newY);
-            velocityY = 0;
-            onGround = true;
-        }
-    }
-
-
-
-    // 4) Fallback floor at y = 450 in case there is no block under feet
+    // fall to floor
     if (scene()) {
         qreal groundY = 650;               // same as Block y in GameScene
         qreal feetY  = y() + pixmap().height();
@@ -114,17 +109,17 @@ void TalabatDriver::update() {
         }
     }
 
-    // 5) NOW decide rotation, after collisions & final velocity
+    // rotation
     qreal targetAngle = 0;
 
-    if (velocityY < -0.1) {
-        // going up
-        targetAngle = -20;          // tilt up
-    } else if (velocityY > 0.1 && !onGround) {
-        // going down in the air
+    if (velocityY < -0.1) { // when going up
+
+        targetAngle = -20;      // tilt up
+    } else if (velocityY > 0.1 && !onGround) { // when going down
+
         targetAngle = 20;           // tilt down
-    } else {
-        // on ground or almost not moving vertically
+    } else { // on ground or almost not moving vertically
+
         targetAngle = 0;
     }
 

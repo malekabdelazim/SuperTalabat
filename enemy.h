@@ -3,14 +3,11 @@
 
 #include "gameobject.h"
 
-// Error Fix 2: Must inherit 'public GameObject' so it can be added to the scene
 class Enemy : public GameObject {
     Q_OBJECT
 public:
-    // Error Fix 1: Define a constructor that accepts x, y (and optional range)
-    Enemy(int x, int y, int range = 200);
+    Enemy(int x, int y, int range = 200); //define position and petrol range
 
-    // Override the update method from GameObject
     void update() override;
 
 private:
@@ -18,5 +15,6 @@ private:
     int patrolRange;
     int speed;
 };
+
 
 #endif // ENEMY_H

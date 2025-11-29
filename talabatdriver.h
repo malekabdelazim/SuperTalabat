@@ -3,6 +3,7 @@
 
 #include "gameobject.h"
 #include <QKeyEvent>
+#include <QSoundEffect>
 
 class TalabatDriver : public GameObject {
 public:
@@ -20,5 +21,10 @@ private:
     bool isJumping;
     bool onGround;
     void checkCollisions();
+
+    QSoundEffect coinWinSound;
+    QSoundEffect jumpSound;
+    QSoundEffect collisionSound;
+
 };
 #endif // TALABATDRIVER_H

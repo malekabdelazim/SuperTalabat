@@ -6,25 +6,23 @@
 extern Game *game;
 
 Game::Game(QWidget *parent) : QGraphicsView(parent) {
-    // 1. Setup Window
+    //setup window
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     setFixedSize(1080, 700);
 
-    // 2. Initialize Logic
+    // initialize logic
     score = 0;
     lives = 3;
     isGameActive = false;
 
-    // 3. Create Scene
+    //create scene
     currentScene = new GameScene(this);
     setScene(currentScene);
     currentScene->setGameObjectsVisible(false);
-
-    // --- FIX: Force Camera to look at Start Position ---
     centerOn(100, 600);
 
-    // 4. Create HUD
+    //create camera position (HUD)
     scoreText = new QGraphicsTextItem("Score: 0");
     scoreText->setDefaultTextColor(Qt::blue);
     scoreText->setFont(QFont("Arial", 18, QFont::Bold));
@@ -42,7 +40,7 @@ Game::Game(QWidget *parent) : QGraphicsView(parent) {
     OverImage->setVisible(false); // Hide it until Game Over
     currentScene->addItem(OverImage);
 
-    // 5. Create Start Image instead of text
+    //create start image
     startImage = new QGraphicsPixmapItem(QPixmap(":/Graphics/graphics/startButton.png"));
     startImage->setZValue(101);
 
@@ -53,6 +51,23 @@ Game::Game(QWidget *parent) : QGraphicsView(parent) {
     currentScene->addItem(startImage);
 
     level1CompleteImage = nullptr;
+
+    //sounds
+    musicPlayer = new QMediaPlayer(this);
+    audioOutput = new QAudioOutput(this);
+
+    musicPlayer->setAudioOutput(audioOutput);
+
+    audioOutput->setVolume(1.0f);  // 0.0–1.0
+    musicPlayer->setSource(QUrl(QStringLiteral("qrc:/Audio/Audio/bgSound.mp3")));
+    musicPlayer->setLoops(QMediaPlayer::Infinite);
+
+    musicPlayer->play();
+
+    gameOverSound.setSource(QUrl(QStringLiteral("qrc:/Audio/Audio/gameoverSound.wav")));
+    gameOverSound.setVolume(0.8f);
+    levelCompleteSound.setSource(QUrl(QStringLiteral("qrc:/Audio/Audio/levelComplete.wav")));
+    levelCompleteSound.setVolume(0.8f);
 }
 
 void Game::updateHUDPosition(qreal x, qreal y) {
@@ -63,8 +78,6 @@ void Game::updateHUDPosition(qreal x, qreal y) {
 
 void Game::mousePressEvent(QMouseEvent *event) {
     if (!isGameActive) {
-        // --- FIX: Reset Logic Moved Here ---
-        // Only reset stats when clicking to RESTART, not when dying
         if (OverImage) {
             OverImage->setVisible(false);
         }
@@ -107,6 +120,8 @@ void Game::decreaseHealth() {
 void Game::gameOver() {
     isGameActive = false;
     currentScene->stop();
+    gameOverSound.play();
+
 
     qreal w = OverImage->pixmap().width();
     qreal h = OverImage->pixmap().height();
@@ -115,9 +130,6 @@ void Game::gameOver() {
     OverImage->setPos(center.x() - w / 2, center.y() - h / 2);
     OverImage->setVisible(true);
 
-
-    // --- FIX: Removed the buggy reset code from here ---
-    // The stats will stay at 0 lives until the user clicks again.
 }
 
 void Game::onLevel1Complete(){
@@ -130,6 +142,8 @@ void Game::onLevel1Complete(){
         level1CompleteImage = new QGraphicsPixmapItem(QPixmap(":/Graphics/graphics/L1Complete.png"));
         level1CompleteImage -> setZValue(200);
         currentScene->addItem(level1CompleteImage);
+        audioOutput->setVolume(0.5f);  // 0.0–1.0
+        levelCompleteSound.play();
     }
     QPointF center = mapToScene(viewport()->rect().center());
     qreal w = level1CompleteImage->pixmap().width();
