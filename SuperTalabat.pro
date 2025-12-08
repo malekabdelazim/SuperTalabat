@@ -20,7 +20,9 @@ HEADERS += \
     Geneh.h \
     Kameen.h \
     Omara.h \
+    Platform.h \
     Toktok.h \
+    Vase.h \
     collectible.h \
     enemy.h \
     game.h \

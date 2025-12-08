@@ -15,6 +15,13 @@
         <file>graphics/koshk.png</file>
         <file>graphics/alex.png</file>
         <file>graphics/kameen.png</file>
+        <file>graphics/zamalek.png</file>
+        <file>graphics/L2Complete.png</file>
+        <file>graphics/L3Complete.png</file>
+        <file>graphics/korba.png</file>
+        <file>graphics/luxor.png</file>
+        <file>graphics/vase.png</file>
+        <file>graphics/platform.png</file>
     </qresource>
     <qresource prefix="/Audio">
         <file>Audio/coinWin.wav</file>

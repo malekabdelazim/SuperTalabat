@@ -14,7 +14,11 @@ public:
     void start(); // starts timer
     void stop();  // stops timer
     void buildLevel1();
-     void buildLevel2();
+    void buildLevel2();
+    void buildLevel3();
+    void buildLevel4();
+    void buildLevel5();
+
     void setGameObjectsVisible(bool visible);
 
 protected:

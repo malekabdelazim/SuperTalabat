@@ -17,9 +17,17 @@ public:
     int getLives() const { return lives; }
     Game(QWidget *parent = nullptr);
 
+    int currentLevel;
+    void onLevelExit();
+
     void gameOver();
     void victory();
     void onLevel1Complete();
+    void onLevel2Complete();
+    void onLevel3Complete();
+    void onLevel4Complete();
+    //void onLevel5Complete();
+
 
     void increaseScore(int amount);
     void decreaseHealth();
@@ -28,6 +36,10 @@ public:
     void updateHUDPosition(qreal x, qreal y);
 public slots:
     void startLevel2();
+    void startLevel3();
+    void startLevel4();
+    void startLevel5();
+
 protected:
     void mousePressEvent(QMouseEvent *event) override;
 
@@ -37,7 +49,7 @@ private:
     QGraphicsTextItem *livesText;
     QGraphicsPixmapItem *OverImage;
     QGraphicsPixmapItem *startImage;
-    QGraphicsPixmapItem *level1CompleteImage;
+    QGraphicsPixmapItem *level1CompleteImage, *level2CompleteImage, *level3CompleteImage, *level4CompleteImage, *level5CompleteImage;
 
 
     int score;

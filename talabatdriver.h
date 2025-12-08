@@ -23,6 +23,7 @@ private:
     bool isJumping;
     bool onGround;
     bool isSlowed;
+    bool isFlying; //delete later
     void checkCollisions();
 
     QSoundEffect coinWinSound;
