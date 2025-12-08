@@ -17,12 +17,16 @@ SOURCES += \
     talabatdriver.cpp
 
 HEADERS += \
+    Geneh.h \
+    Kameen.h \
     Omara.h \
+    Toktok.h \
     collectible.h \
     enemy.h \
     game.h \
     gameobject.h \
     gamescene.h \
+    koshk.h \
     talabatdriver.h
 
 FORMS +=

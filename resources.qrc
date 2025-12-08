@@ -12,6 +12,9 @@
         <file>graphics/toktok.png</file>
         <file>graphics/floor.png</file>
         <file>graphics/gameover.png</file>
+        <file>graphics/koshk.png</file>
+        <file>graphics/alex.png</file>
+        <file>graphics/kameen.png</file>
     </qresource>
     <qresource prefix="/Audio">
         <file>Audio/coinWin.wav</file>

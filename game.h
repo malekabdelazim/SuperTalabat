@@ -9,6 +9,7 @@
 #include <QAudioOutput>
 #include "gamescene.h"
 #include <QSoundEffect>
+#include <QTimer>
 
 class Game : public QGraphicsView {
     Q_OBJECT
@@ -22,9 +23,11 @@ public:
 
     void increaseScore(int amount);
     void decreaseHealth();
+    void increaseHealth();
 
     void updateHUDPosition(qreal x, qreal y);
-
+public slots:
+    void startLevel2();
 protected:
     void mousePressEvent(QMouseEvent *event) override;
 

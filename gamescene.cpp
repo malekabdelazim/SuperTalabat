@@ -1,9 +1,12 @@
 #include "gamescene.h"
 #include "talabatdriver.h"
-#include "block.h"
 #include "Omara.h"
-#include "enemy.h"
 #include "collectible.h"
+#include "enemy.h"
+#include "Kameen.h"
+#include "koshk.h"
+#include "Toktok.h"
+#include "Geneh.h"
 #include "game.h"
 #include "gameobject.h"
 #include <QGraphicsView>
@@ -15,7 +18,7 @@ extern Game* game;
 GameScene::GameScene(QObject *parent) : QGraphicsScene(parent) {
 
     setSceneRect(0,0,4000, 700);
-    setBackgroundBrush(QBrush(QImage(":/Graphics/graphics/bg.png")));
+
 
     buildLevel1();
 
@@ -33,6 +36,7 @@ void GameScene::stop() {
 }
 
 void GameScene::buildLevel1() {
+     setBackgroundBrush(QBrush(QImage(":/Graphics/graphics/bg.png")));
     QList<QGraphicsItem*> list = items();
     for(auto item : list){
         // if item is a game object -> dlete it
@@ -40,8 +44,8 @@ void GameScene::buildLevel1() {
             removeItem(item);
             delete item;
         }
-        // remove collectibles if ther're no game objects
-        else if(dynamic_cast<Collectible*>(item)){
+        // remove Genehs if ther're no game objects
+        else if(dynamic_cast<Geneh*>(item)){
             removeItem(item);
             delete item;
         }
@@ -56,22 +60,20 @@ void GameScene::buildLevel1() {
 
 
     // add toktoks
-    Enemy *toktok1 = new Enemy(800, 712, 300);
+    Toktok *toktok1 = new Toktok(800, 712, 300);
     addItem(toktok1);
 
-    Enemy *toktok2 = new Enemy(1600, 712, 300);
+    Toktok *toktok2 = new Toktok(1600, 712, 300);
     addItem(toktok2);
 
-    Enemy *toktok3 = new Enemy(2400,712, 400);
+    Toktok *toktok3 = new Toktok(2400,712, 400);
     addItem(toktok3);
 
-    //add collectibles
-    Collectible *geneh1 = new Collectible();
+    //add Genehs
+    Geneh *geneh1 = new Geneh(700, 400);
     addItem(geneh1);
-    geneh1->setPos(700, 400);
-    Collectible *geneh2 = new Collectible();
+    Geneh *geneh2 = new Geneh(2000,300);
     addItem(geneh2);
-    geneh2->setPos(2000, 300);
 
 
     //add omara
@@ -79,6 +81,42 @@ void GameScene::buildLevel1() {
     building->setPos(4000 - building->pixmap().width(), 700 - building->pixmap().height()-40); // Placed at the end on the floor
     addItem(building);
 
+}
+void GameScene::buildLevel2() {
+    // 1. CLEAR PREVIOUS LEVEL
+    QList<QGraphicsItem*> list = items();
+    for(auto item : list){
+        // Clean up everything except maybe background, or just clear all logic items
+        if(dynamic_cast<GameObject*>(item) || dynamic_cast<TalabatDriver*>(item) || dynamic_cast<Collectible*>(item)){
+            removeItem(item);
+            delete item;
+        }
+    }
+   setBackgroundBrush(QBrush(QImage(":/Graphics/graphics/alex.png")));
+    // 2. CREATE PLAYER
+    tayar = new TalabatDriver();
+    tayar->setPos(100, 0); // Start position
+    addItem(tayar);
+    tayar->setFlag(QGraphicsItem::ItemIsFocusable);
+    tayar->setFocus();
+
+    // 3. ADD KAMEEN (Stationary Enemies)
+    // Place them on the floor (Y ~ 700 - height)
+    addItem(new Kameen(800, 700));
+    addItem(new Kameen(1500, 700));
+    addItem(new Kameen(2200, 700));
+
+    // 4. ADD KOSHK (Power Ups)
+
+    addItem(new Koshk(2500, 600)); // On ground
+
+    // 5. ADD TOKTOKS (Standard Enemies for difficulty)
+    addItem(new Toktok(1800, 712, 200));
+
+    // 6. ADD EXIT (Omara)
+    Omara* building = new Omara();
+    building->setPos(4000 - building->pixmap().width(), 700 - building->pixmap().height() - 40);
+    addItem(building);
 }
 void GameScene::update() {
     if (tayar) tayar->update();

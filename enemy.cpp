@@ -1,7 +1,7 @@
 #include "enemy.h"
 
-Enemy::Enemy(int x, int y, int range) : GameObject() {
-    initGraphics(":/Graphics/graphics/toktok.png");
+Enemy::Enemy(QString path, int x, int y, int range) : GameObject() {
+    initGraphics(path);
     setScale(0.6);
 
     setPos(x, y- (0.9*pixmap().height()));

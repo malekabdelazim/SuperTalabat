@@ -1,13 +1,14 @@
 #include "TalabatDriver.h"
-#include "Block.h"
-#include "Enemy.h"
-#include "Collectible.h"
+#include "Toktok.h"
+#include "Geneh.h"
 #include "Omara.h"
 #include "Game.h"
 #include <QGraphicsScene>
 #include <typeinfo>
 #include <QKeyEvent>
 #include <QSoundEffect>
+#include "kameen.h"
+#include "koshk.h"
 
 extern Game * game;
 
@@ -17,6 +18,7 @@ TalabatDriver::TalabatDriver() {
     velocityY = 0;
     isJumping = false;
     onGround = false;
+    isSlowed = false;
 
     // rotate around center of sprite
     setTransformOriginPoint(pixmap().width() / 2.0, pixmap().height() / 2.0);
@@ -50,9 +52,24 @@ void TalabatDriver::keyReleaseEvent(QKeyEvent *event) {
         velocityX = 0;
     }
 }
+void TalabatDriver::applySlowEffect() {
+    if (!isSlowed) {
+        isSlowed = true;
+        // Restore speed after 5000ms (5 seconds)
+        QTimer::singleShot(5000, this, &TalabatDriver::restoreSpeed);
+    }
+}
+
+void TalabatDriver::restoreSpeed() {
+    isSlowed = false;
+}
 void TalabatDriver::update() {
     // horizontal movement
-    setX(x() + velocityX);
+
+    float speedFactor = isSlowed ? 0.4f : 1.0f; // 40% speed if slowed
+
+    // 2. APPLY MOVEMENT WITH FACTOR
+    setX(x() + (velocityX * speedFactor));
 
     // gravity
     const qreal gravity = 0.8;
@@ -67,7 +84,29 @@ void TalabatDriver::update() {
             if (game) game->onLevel1Complete();
             return;
         }
-        Enemy* enemy = dynamic_cast<Enemy*>(item);
+        Kameen* kameen = dynamic_cast<Kameen*>(item);
+        if (kameen) {
+            applySlowEffect();
+            kameen->deleteLater();
+            // Optional: Play a "slow down" sound here if you have one
+            return;
+        }
+
+        // --- NEW: Koshk Collision ---
+        if (dynamic_cast<Koshk*>(item)) {
+            // Logic: Extra life if < 3, else 200 points
+            if (game->getLives() < 3) {
+                game->increaseHealth();
+            } else {
+                game->increaseScore(200);
+            }
+            coinWinSound.play(); // Reuse coin sound
+
+            scene()->removeItem(item);
+            delete item;
+            return;
+        }
+        Toktok* enemy = dynamic_cast<Toktok*>(item);
         if (enemy) {
             // decrease health using the game class
             game->decreaseHealth();
@@ -78,7 +117,7 @@ void TalabatDriver::update() {
             }
             return;
         }
-        Collectible* geneh = dynamic_cast<Collectible*>(item);
+        Geneh* geneh = dynamic_cast<Geneh*>(item);
         if (geneh) {
             // increase score
             game->increaseScore(20);

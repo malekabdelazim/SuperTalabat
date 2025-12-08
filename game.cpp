@@ -150,6 +150,31 @@ void Game::onLevel1Complete(){
     qreal h = level1CompleteImage->pixmap().height();
     level1CompleteImage -> setPos(center.x() - w / 2, center.y() - h / 2);
     level1CompleteImage->setVisible(true);
+    QTimer::singleShot(3000, this, &Game::startLevel2);
 
 }
+void Game::startLevel2() {
+    // 1. Hide the victory image
+    if (level1CompleteImage) {
+        level1CompleteImage->setVisible(false);
+    }
 
+    // 2. Clear Level 1 and Build Level 2
+    // (Ensure you implemented buildLevel2 in GameScene from the previous step!)
+    currentScene->buildLevel2();
+
+    // 3. Reset HUD/Camera
+    // We need to find the new player to center the camera on them
+    centerOn(100, 600); // Approximate start pos
+    updateHUDPosition(100, 600);
+
+    // 4. Restart the Game Loop
+    isGameActive = true;
+    currentScene->start();
+}
+void Game::increaseHealth() {
+    if (lives < 3) {
+        lives++;
+        livesText->setPlainText("Lives: " + QString::number(lives));
+    }
+}

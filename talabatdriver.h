@@ -13,13 +13,16 @@ public:
     // Input handling
     void keyPressEvent(QKeyEvent *event) override;
     void keyReleaseEvent(QKeyEvent *event) override;
-
+    void applySlowEffect();
+public slots:
+    void restoreSpeed();
 private:
     float velocityX;
     float velocityY;
 
     bool isJumping;
     bool onGround;
+    bool isSlowed;
     void checkCollisions();
 
     QSoundEffect coinWinSound;

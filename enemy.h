@@ -6,7 +6,7 @@
 class Enemy : public GameObject {
     Q_OBJECT
 public:
-    Enemy(int x, int y, int range = 200); //define position and petrol range
+    Enemy(QString path, int x, int y, int range = 200); //define position and petrol range
 
     void update() override;
 

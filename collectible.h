@@ -4,7 +4,10 @@
 
 class Collectible : public GameObject {
 public:
-    Collectible() { initGraphics(":/Graphics/graphics/geneh.png"); }
+    // Constructor now accepts the image path
+    Collectible(QString path) {
+        initGraphics(path);
+    }
     void update() override {}
 };
 
