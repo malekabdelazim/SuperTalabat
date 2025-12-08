@@ -124,6 +124,7 @@ void Game::decreaseHealth() {
 
 void Game::gameOver() {
     isGameActive = false;
+    currentLevel = 1;
     currentScene->stop();
     gameOverSound.play();
 
@@ -139,6 +140,7 @@ void Game::onLevelExit() {
     else if (currentLevel == 2) onLevel2Complete();
     else if (currentLevel == 3) onLevel3Complete();
     else if (currentLevel == 4) onLevel4Complete();
+    else if (currentLevel == 5) onLevel5Complete();
 }
 
 void Game::increaseHealth() {
@@ -277,7 +279,7 @@ void Game::onLevel4Complete() {
     }
 
     if (!level4CompleteImage) {
-        level4CompleteImage = new QGraphicsPixmapItem(QPixmap(":/Graphics/graphics/L3Complete.png"));
+        level4CompleteImage = new QGraphicsPixmapItem(QPixmap(":/Graphics/graphics/L4Complete.png"));
         level4CompleteImage->setZValue(200);
         currentScene->addItem(level4CompleteImage);
         audioOutput->setVolume(0.5f);  // 0.0–1.0
@@ -309,3 +311,27 @@ void Game::startLevel5() {
     isGameActive = true;
     currentScene->start();
 }
+void Game::onLevel5Complete() {
+    // 1. Stop the game completely
+    if (isGameActive) {
+        isGameActive = false;
+        currentScene->stop();
+    }
+
+    if (!level5CompleteImage) {
+        level5CompleteImage = new QGraphicsPixmapItem(QPixmap(":/Graphics/graphics/L5Complete.png"));
+        level5CompleteImage->setZValue(200);
+        currentScene->addItem(level5CompleteImage);
+        audioOutput->setVolume(0.5f);  // 0.0–1.0
+        levelCompleteSound.play();
+    }
+
+    QPointF center = mapToScene(viewport()->rect().center());
+    qreal w = level5CompleteImage->pixmap().width();
+    qreal h = level5CompleteImage->pixmap().height();
+    level5CompleteImage->setPos(center.x() - w / 2, center.y() - h / 2);
+    level5CompleteImage->setVisible(true);
+
+    // NOTE: We do NOT use QTimer here. We wait for mousePressEvent.
+}
+

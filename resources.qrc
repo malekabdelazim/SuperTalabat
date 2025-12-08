@@ -22,6 +22,8 @@
         <file>graphics/luxor.png</file>
         <file>graphics/vase.png</file>
         <file>graphics/platform.png</file>
+        <file>graphics/L4Complete.png</file>
+        <file>graphics/L5Complete.png</file>
     </qresource>
     <qresource prefix="/Audio">
         <file>Audio/coinWin.wav</file>

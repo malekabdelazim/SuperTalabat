@@ -26,7 +26,7 @@ public:
     void onLevel2Complete();
     void onLevel3Complete();
     void onLevel4Complete();
-    //void onLevel5Complete();
+    void onLevel5Complete();
 
 
     void increaseScore(int amount);

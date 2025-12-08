@@ -98,19 +98,16 @@ void GameScene::buildLevel1() {
     tayar->setFocus();
 
     // ENEMIES – simple, well-spaced
-    addItem(new Toktok(900,  712, 120));   // first basic obstacle
+    //addItem(new Toktok(900,  712, 160));   // first basic obstacle
     addItem(new Toktok(1800, 712, 150));   // mid-level
     addItem(new Toktok(2600, 712, 180));   // near end
 
     // COINS (Geneh) – safe & slightly risky
-    addItem(new Geneh(650,  520));         // easy pickup on the way
-    addItem(new Geneh(1700, 440));         // requires a small jump
+    addItem(new Geneh(650,  450));         // easy pickup on the way
+    addItem(new Geneh(1700, 450));         // requires a small jump
 
     // SIMPLE PLATFORM to teach jumping
     // (Assumes you have Platform class inheriting GameObject)
-    auto *plat1 = new Platform(1400, 600); // low platform
-    addItem(plat1);
-    addItem(new Geneh(1450, 460));         // reward on platform
 
     // EXIT
     Omara* building = new Omara();
@@ -148,11 +145,10 @@ void GameScene::buildLevel2() {
     addItem(new Kameen(2400, 650));         // on the ground
 
     // PLATFORM BEFORE KAMEEN so player can jump over if they want
-    auto *plat1 = new Platform(2200, 600);
-    addItem(plat1);
+
 
     // POWER-UP (Koshk) placed slightly before the hard section
-    addItem(new Koshk(1600, 600));
+    addItem(new Koshk(1600, 650));
 
     // SMALL REWARD ABOVE KAMEEN
     addItem(new Geneh(2460, 460));          // risky coin
@@ -191,24 +187,21 @@ void GameScene::buildLevel3() {
 
     // FIRST SLOW-DOWN KAMEEN WITH PLATFORM ROUTE
     addItem(new Kameen(1500, 650));
-    auto *plat1 = new Platform(1400, 600);   // to jump over Kameen
-    addItem(plat1);
-    addItem(new Geneh(1450, 460));           // reward for using platform
+              // reward for using platform
 
     // MID-SECTION: harder Toktok + coin bait
-    addItem(new Toktok(2000, 712, 200));
+    addItem(new Toktok(2200, 712, 200));
     addItem(new Geneh(2050, 420));           // higher jump
 
     // POWER-UP farther into the level
-    addItem(new Koshk(2350, 600));
+    addItem(new Koshk(2350, 650));
 
     // SECOND KAMEEN NEAR END
     addItem(new Kameen(2800, 650));
-    auto *plat2 = new Platform(2700, 600);
-    addItem(plat2);
+
 
     // LATE ENEMY
-    addItem(new Toktok(3100, 712, 220));
+    addItem(new Toktok(3300, 712, 220));
 
     // EXIT
     Omara* building = new Omara();
@@ -243,8 +236,8 @@ void GameScene::buildLevel4() {
     addItem(new Toktok(1200, 712, 200));
 
     // PLATFORM PATH with coin
-    auto *plat1 = new Platform(1400, 600);
-    addItem(plat1);
+
+
     addItem(new Geneh(1450, 460));
 
     // DOUBLE KAMEEN ZONE
@@ -252,12 +245,10 @@ void GameScene::buildLevel4() {
     addItem(new Kameen(2300, 650));
 
     // PLATFORM OVER SECOND KAMEEN + RISKY COIN
-    auto *plat2 = new Platform(2200, 600);
-    addItem(plat2);
-    addItem(new Geneh(2250, 440));
+
 
     // ONLY ONE POWER-UP, later in level
-    addItem(new Koshk(2700, 600));
+    addItem(new Koshk(2700, 650));
 
     // LATE ENEMIES
     addItem(new Toktok(2850, 712, 220));
@@ -296,11 +287,7 @@ void GameScene::buildLevel5() {
     addItem(new Geneh(800,  520));
 
     // FIRST PLATFORM CHAIN
-    auto *plat1 = new Platform(1200, 600);
-    auto *plat2 = new Platform(1450, 600);
-    addItem(plat1);
-    addItem(plat2);
-    addItem(new Geneh(1500, 420));       // high reward
+        // high reward
 
     // HAZARDS: use Vase as tougher ground enemies
     addItem(new Vase(1700,  712));
@@ -308,14 +295,13 @@ void GameScene::buildLevel5() {
 
     // KAMEEN + PLATFORM ABOVE
     addItem(new Kameen(2350, 650));
-    auto *plat3 = new Platform(2250, 600);
-    addItem(plat3);
+
 
     // ONLY ONE LATE POWER-UP – high risk, near hazards
-    addItem(new Koshk(2500, 600));
+    addItem(new Koshk(2500, 650));
 
     // FINAL GAUNTLET
-    addItem(new Toktok(2700, 712, 260));
+
     addItem(new Vase(3000, 712));
     addItem(new Geneh(3050, 460));       // last risky coin
 

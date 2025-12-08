@@ -225,4 +225,3 @@ void TalabatDriver::update() {
 
     setRotation(targetAngle);
 }
-
